@@ -1,0 +1,46 @@
+[
+  {
+    "eventVersion": "1.08",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "alice-admin"
+    },
+    "eventTime": "2026-04-08T15:39:43.996515Z",
+    "eventSource": "signin.amazonaws.com",
+    "eventName": "ConsoleLogin",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "185.199.110.153",
+    "userAgent": "Mozilla/5.0",
+    "errorCode": "FailedAuthentication",
+    "severity": "High"
+  },
+  {
+    "eventVersion": "1.08",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "alice-admin"
+    },
+    "eventTime": "2026-04-08T15:41:43.996515Z",
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachUserPolicy",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "185.199.110.153",
+    "requestParameters": {
+      "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+    },
+    "severity": "Critical"
+  },
+  {
+    "eventVersion": "1.08",
+    "userIdentity": {
+      "type": "AssumedRole",
+      "userName": "security-automation"
+    },
+    "eventTime": "2026-04-08T15:45:43.996515Z",
+    "eventSource": "s3.amazonaws.com",
+    "eventName": "PutBucketPolicy",
+    "awsRegion": "us-west-2",
+    "sourceIPAddress": "34.201.22.1",
+    "severity": "Medium"
+  }
+]

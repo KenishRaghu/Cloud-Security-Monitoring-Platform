@@ -1,0 +1,26 @@
+{
+  "total_alerts": 3,
+  "total_findings": 3,
+  "cloud_scores": {
+    "aws": 73,
+    "azure": 40,
+    "gcp": 68
+  },
+  "mttr": {
+    "manual_minutes": 120,
+    "automated_minutes": 60,
+    "reduction_percent": 50.0
+  },
+  "timeline": [
+    {
+      "phase": "Before automation",
+      "minutes": 120,
+      "description": "Manual triage + cross-cloud matching"
+    },
+    {
+      "phase": "After automation",
+      "minutes": 60,
+      "description": "Rule-based correlation + centralized dashboard"
+    }
+  ]
+}

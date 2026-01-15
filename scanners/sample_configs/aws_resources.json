@@ -1,0 +1,6 @@
+{
+  "s3_buckets": [
+    {"name": "finance-exports", "public_read": true, "public_write": false},
+    {"name": "internal-logs", "public_read": false, "public_write": false}
+  ]
+}

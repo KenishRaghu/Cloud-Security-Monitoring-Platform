@@ -1,0 +1,310 @@
+[
+  {
+    "rule_id": "R1",
+    "title": "Suspicious IP across multiple clouds",
+    "severity": "High",
+    "description": "IP 185.199.110.153 appears across aws, azure, gcp within 10 minutes",
+    "matched_events": [
+      {
+        "provider": "aws",
+        "timestamp": "2026-04-08T15:39:43.996515Z",
+        "severity": "High",
+        "event_type": "ConsoleLogin",
+        "source_ip": "185.199.110.153",
+        "identity": "alice-admin",
+        "status": "failed",
+        "raw": {
+          "eventVersion": "1.08",
+          "userIdentity": {
+            "type": "IAMUser",
+            "userName": "alice-admin"
+          },
+          "eventTime": "2026-04-08T15:39:43.996515Z",
+          "eventSource": "signin.amazonaws.com",
+          "eventName": "ConsoleLogin",
+          "awsRegion": "us-east-1",
+          "sourceIPAddress": "185.199.110.153",
+          "userAgent": "Mozilla/5.0",
+          "errorCode": "FailedAuthentication",
+          "severity": "High"
+        }
+      },
+      {
+        "provider": "azure",
+        "timestamp": "2026-04-08T15:40:43.996515Z",
+        "severity": "High",
+        "event_type": "Microsoft.Compute/virtualMachines/write",
+        "source_ip": "185.199.110.153",
+        "identity": "alice@corp.example",
+        "status": "failure",
+        "raw": {
+          "time": "2026-04-08T15:40:43.996515Z",
+          "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Compute/virtualMachines/vm1",
+          "operationName": {
+            "value": "Microsoft.Compute/virtualMachines/write"
+          },
+          "category": {
+            "value": "Administrative"
+          },
+          "resultType": "Failure",
+          "callerIpAddress": "185.199.110.153",
+          "caller": "alice@corp.example",
+          "level": "Error",
+          "severity": "High"
+        }
+      },
+      {
+        "provider": "aws",
+        "timestamp": "2026-04-08T15:41:43.996515Z",
+        "severity": "Critical",
+        "event_type": "AttachUserPolicy",
+        "source_ip": "185.199.110.153",
+        "identity": "alice-admin",
+        "status": "success",
+        "raw": {
+          "eventVersion": "1.08",
+          "userIdentity": {
+            "type": "IAMUser",
+            "userName": "alice-admin"
+          },
+          "eventTime": "2026-04-08T15:41:43.996515Z",
+          "eventSource": "iam.amazonaws.com",
+          "eventName": "AttachUserPolicy",
+          "awsRegion": "us-east-1",
+          "sourceIPAddress": "185.199.110.153",
+          "requestParameters": {
+            "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          },
+          "severity": "Critical"
+        }
+      },
+      {
+        "provider": "azure",
+        "timestamp": "2026-04-08T15:42:43.996515Z",
+        "severity": "Critical",
+        "event_type": "Microsoft.Authorization/roleAssignments/write",
+        "source_ip": "185.199.110.153",
+        "identity": "alice@corp.example",
+        "status": "success",
+        "raw": {
+          "time": "2026-04-08T15:42:43.996515Z",
+          "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Authorization/roleAssignments",
+          "operationName": {
+            "value": "Microsoft.Authorization/roleAssignments/write"
+          },
+          "category": {
+            "value": "Administrative"
+          },
+          "resultType": "Success",
+          "callerIpAddress": "185.199.110.153",
+          "caller": "alice@corp.example",
+          "level": "Informational",
+          "severity": "Critical"
+        }
+      },
+      {
+        "provider": "gcp",
+        "timestamp": "2026-04-08T15:44:43.996515Z",
+        "severity": "High",
+        "event_type": "google.cloud.compute.v1.Instances.SetMetadata",
+        "source_ip": "185.199.110.153",
+        "identity": "alice@corp.example",
+        "status": "success",
+        "raw": {
+          "protoPayload": {
+            "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+            "methodName": "google.cloud.compute.v1.Instances.SetMetadata",
+            "serviceName": "compute.googleapis.com",
+            "authenticationInfo": {
+              "principalEmail": "alice@corp.example"
+            },
+            "requestMetadata": {
+              "callerIp": "185.199.110.153"
+            }
+          },
+          "severity": "ERROR",
+          "timestamp": "2026-04-08T15:44:43.996515Z",
+          "resource": {
+            "type": "gce_instance",
+            "labels": {
+              "project_id": "demo-sec"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "rule_id": "R3",
+    "title": "Potential privilege escalation sequence",
+    "severity": "Critical",
+    "description": "alice-admin executed multiple high-risk IAM actions in 15 minutes",
+    "matched_events": [
+      {
+        "provider": "aws",
+        "timestamp": "2026-04-08T15:39:43.996515Z",
+        "severity": "High",
+        "event_type": "ConsoleLogin",
+        "source_ip": "185.199.110.153",
+        "identity": "alice-admin",
+        "status": "failed",
+        "raw": {
+          "eventVersion": "1.08",
+          "userIdentity": {
+            "type": "IAMUser",
+            "userName": "alice-admin"
+          },
+          "eventTime": "2026-04-08T15:39:43.996515Z",
+          "eventSource": "signin.amazonaws.com",
+          "eventName": "ConsoleLogin",
+          "awsRegion": "us-east-1",
+          "sourceIPAddress": "185.199.110.153",
+          "userAgent": "Mozilla/5.0",
+          "errorCode": "FailedAuthentication",
+          "severity": "High"
+        }
+      },
+      {
+        "provider": "aws",
+        "timestamp": "2026-04-08T15:41:43.996515Z",
+        "severity": "Critical",
+        "event_type": "AttachUserPolicy",
+        "source_ip": "185.199.110.153",
+        "identity": "alice-admin",
+        "status": "success",
+        "raw": {
+          "eventVersion": "1.08",
+          "userIdentity": {
+            "type": "IAMUser",
+            "userName": "alice-admin"
+          },
+          "eventTime": "2026-04-08T15:41:43.996515Z",
+          "eventSource": "iam.amazonaws.com",
+          "eventName": "AttachUserPolicy",
+          "awsRegion": "us-east-1",
+          "sourceIPAddress": "185.199.110.153",
+          "requestParameters": {
+            "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          },
+          "severity": "Critical"
+        }
+      }
+    ]
+  },
+  {
+    "rule_id": "R3",
+    "title": "Potential privilege escalation sequence",
+    "severity": "Critical",
+    "description": "alice@corp.example executed multiple high-risk IAM actions in 15 minutes",
+    "matched_events": [
+      {
+        "provider": "azure",
+        "timestamp": "2026-04-08T15:40:43.996515Z",
+        "severity": "High",
+        "event_type": "Microsoft.Compute/virtualMachines/write",
+        "source_ip": "185.199.110.153",
+        "identity": "alice@corp.example",
+        "status": "failure",
+        "raw": {
+          "time": "2026-04-08T15:40:43.996515Z",
+          "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Compute/virtualMachines/vm1",
+          "operationName": {
+            "value": "Microsoft.Compute/virtualMachines/write"
+          },
+          "category": {
+            "value": "Administrative"
+          },
+          "resultType": "Failure",
+          "callerIpAddress": "185.199.110.153",
+          "caller": "alice@corp.example",
+          "level": "Error",
+          "severity": "High"
+        }
+      },
+      {
+        "provider": "azure",
+        "timestamp": "2026-04-08T15:42:43.996515Z",
+        "severity": "Critical",
+        "event_type": "Microsoft.Authorization/roleAssignments/write",
+        "source_ip": "185.199.110.153",
+        "identity": "alice@corp.example",
+        "status": "success",
+        "raw": {
+          "time": "2026-04-08T15:42:43.996515Z",
+          "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Authorization/roleAssignments",
+          "operationName": {
+            "value": "Microsoft.Authorization/roleAssignments/write"
+          },
+          "category": {
+            "value": "Administrative"
+          },
+          "resultType": "Success",
+          "callerIpAddress": "185.199.110.153",
+          "caller": "alice@corp.example",
+          "level": "Informational",
+          "severity": "Critical"
+        }
+      },
+      {
+        "provider": "gcp",
+        "timestamp": "2026-04-08T15:43:43.996515Z",
+        "severity": "Low",
+        "event_type": "google.iam.admin.v1.SetIamPolicy",
+        "source_ip": "203.0.113.77",
+        "identity": "alice@corp.example",
+        "status": "success",
+        "raw": {
+          "protoPayload": {
+            "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+            "methodName": "google.iam.admin.v1.SetIamPolicy",
+            "serviceName": "cloudresourcemanager.googleapis.com",
+            "authenticationInfo": {
+              "principalEmail": "alice@corp.example"
+            },
+            "requestMetadata": {
+              "callerIp": "203.0.113.77"
+            }
+          },
+          "severity": "NOTICE",
+          "timestamp": "2026-04-08T15:43:43.996515Z",
+          "resource": {
+            "type": "project",
+            "labels": {
+              "project_id": "demo-sec"
+            }
+          }
+        }
+      },
+      {
+        "provider": "gcp",
+        "timestamp": "2026-04-08T15:44:43.996515Z",
+        "severity": "High",
+        "event_type": "google.cloud.compute.v1.Instances.SetMetadata",
+        "source_ip": "185.199.110.153",
+        "identity": "alice@corp.example",
+        "status": "success",
+        "raw": {
+          "protoPayload": {
+            "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+            "methodName": "google.cloud.compute.v1.Instances.SetMetadata",
+            "serviceName": "compute.googleapis.com",
+            "authenticationInfo": {
+              "principalEmail": "alice@corp.example"
+            },
+            "requestMetadata": {
+              "callerIp": "185.199.110.153"
+            }
+          },
+          "severity": "ERROR",
+          "timestamp": "2026-04-08T15:44:43.996515Z",
+          "resource": {
+            "type": "gce_instance",
+            "labels": {
+              "project_id": "demo-sec"
+            }
+          }
+        }
+      }
+    ]
+  }
+]

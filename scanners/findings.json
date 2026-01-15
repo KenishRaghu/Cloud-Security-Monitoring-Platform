@@ -1,0 +1,26 @@
+[
+  {
+    "cloud": "aws",
+    "resource_id": "finance-exports",
+    "check": "S3 public access",
+    "severity": "High",
+    "description": "S3 bucket allows public access.",
+    "risk": "Public data exposure or unauthorized modification."
+  },
+  {
+    "cloud": "azure",
+    "resource_id": "corpfilesa",
+    "check": "Storage HTTPS enforcement",
+    "severity": "Medium",
+    "description": "HTTPS-only traffic is disabled for storage account.",
+    "risk": "Data in transit can be intercepted or downgraded."
+  },
+  {
+    "cloud": "gcp",
+    "resource_id": "allow-admin-from-anywhere",
+    "check": "Overly permissive firewall rule",
+    "severity": "Critical",
+    "description": "Firewall exposes admin ports (22/3389) to the public internet.",
+    "risk": "High likelihood of brute-force attacks and remote compromise."
+  }
+]

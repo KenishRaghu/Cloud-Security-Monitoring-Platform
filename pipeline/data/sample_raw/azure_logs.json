@@ -1,0 +1,47 @@
+[
+  {
+    "time": "2026-04-08T15:40:43.996515Z",
+    "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Compute/virtualMachines/vm1",
+    "operationName": {
+      "value": "Microsoft.Compute/virtualMachines/write"
+    },
+    "category": {
+      "value": "Administrative"
+    },
+    "resultType": "Failure",
+    "callerIpAddress": "185.199.110.153",
+    "caller": "alice@corp.example",
+    "level": "Error",
+    "severity": "High"
+  },
+  {
+    "time": "2026-04-08T15:42:43.996515Z",
+    "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Authorization/roleAssignments",
+    "operationName": {
+      "value": "Microsoft.Authorization/roleAssignments/write"
+    },
+    "category": {
+      "value": "Administrative"
+    },
+    "resultType": "Success",
+    "callerIpAddress": "185.199.110.153",
+    "caller": "alice@corp.example",
+    "level": "Informational",
+    "severity": "Critical"
+  },
+  {
+    "time": "2026-04-08T15:50:43.996515Z",
+    "resourceId": "/subscriptions/demo/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityGroups/nsg1",
+    "operationName": {
+      "value": "Microsoft.Network/networkSecurityGroups/write"
+    },
+    "category": {
+      "value": "Security"
+    },
+    "resultType": "Success",
+    "callerIpAddress": "52.165.88.10",
+    "caller": "ops@corp.example",
+    "level": "Warning",
+    "severity": "Medium"
+  }
+]

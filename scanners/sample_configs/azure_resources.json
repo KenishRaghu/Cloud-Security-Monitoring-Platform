@@ -1,0 +1,6 @@
+{
+  "storage_accounts": [
+    {"name": "corpfilesa", "https_traffic_only": false},
+    {"name": "securearchivesa", "https_traffic_only": true}
+  ]
+}

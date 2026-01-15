@@ -1,0 +1,65 @@
+[
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "google.iam.admin.v1.SetIamPolicy",
+      "serviceName": "cloudresourcemanager.googleapis.com",
+      "authenticationInfo": {
+        "principalEmail": "alice@corp.example"
+      },
+      "requestMetadata": {
+        "callerIp": "203.0.113.77"
+      }
+    },
+    "severity": "NOTICE",
+    "timestamp": "2026-04-08T15:43:43.996515Z",
+    "resource": {
+      "type": "project",
+      "labels": {
+        "project_id": "demo-sec"
+      }
+    }
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "google.cloud.compute.v1.Firewalls.Insert",
+      "serviceName": "compute.googleapis.com",
+      "authenticationInfo": {
+        "principalEmail": "svc-ci@demo.iam.gserviceaccount.com"
+      },
+      "requestMetadata": {
+        "callerIp": "34.68.200.44"
+      }
+    },
+    "severity": "WARNING",
+    "timestamp": "2026-04-08T15:46:43.996515Z",
+    "resource": {
+      "type": "gce_firewall_rule",
+      "labels": {
+        "project_id": "demo-sec"
+      }
+    }
+  },
+  {
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "google.cloud.compute.v1.Instances.SetMetadata",
+      "serviceName": "compute.googleapis.com",
+      "authenticationInfo": {
+        "principalEmail": "alice@corp.example"
+      },
+      "requestMetadata": {
+        "callerIp": "185.199.110.153"
+      }
+    },
+    "severity": "ERROR",
+    "timestamp": "2026-04-08T15:44:43.996515Z",
+    "resource": {
+      "type": "gce_instance",
+      "labels": {
+        "project_id": "demo-sec"
+      }
+    }
+  }
+]
